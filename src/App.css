@@ -155,3 +155,26 @@ body{font-size:16px;line-height:1.65}
 .stat-value{font-size:clamp(36px,11vw,46px)}
 .stat-label{font-size:13px}
 }
+
+/* Homepage Process section: centered headline, numbered steps with thin dividers. */
+.process{border-top:1px solid var(--line);scroll-margin-top:100px}
+.process-head{text-align:center;max-width:760px;margin:0 auto 64px}
+.process-head .eyebrow{margin-bottom:18px}
+.process-head h2{font:600 clamp(34px,4.6vw,56px)/1.12 var(--font-head);letter-spacing:-.06em;margin:0 0 16px}
+.process-head h2 em{color:var(--orange);font-style:normal}
+.process-head>p:last-child{font-size:15px;line-height:1.75;color:var(--muted);margin:0}
+.process-steps{list-style:none;margin:0 auto;padding:0;max-width:880px}
+.process-step{display:grid;grid-template-columns:130px 1fr;gap:28px;padding:30px 0;border-top:1px solid var(--line);align-items:start}
+.process-step:last-child{border-bottom:1px solid var(--line)}
+.process-number{font:600 clamp(38px,5vw,56px)/1 var(--font-head);letter-spacing:-.05em;color:var(--orange);font-variant-numeric:tabular-nums}
+.process-step-copy h3{font:600 17px/1.4 var(--font-head);letter-spacing:-.02em;margin:6px 0 10px}
+.process-step-copy p{font-size:14px;line-height:1.8;color:var(--muted);margin:0;max-width:600px}
+.process-cta{text-align:center;margin-top:58px;display:grid;gap:22px;justify-items:center}
+.process-cta p{font:500 clamp(18px,2.2vw,24px)/1.5 var(--font-head);letter-spacing:-.02em;color:rgba(255,255,255,.88);margin:0}
+@media(max-width:760px){
+.process-head{margin-bottom:44px}
+.process-step{grid-template-columns:72px 1fr;gap:18px;padding:24px 0}
+.process-step-copy h3{font-size:16px}
+.process-step-copy p{font-size:13.5px}
+.process-cta{margin-top:44px}
+}

@@ -2,7 +2,7 @@ import { ArrowUp, Briefcase, CalendarDays, Mail, MessageCircle } from 'lucide-re
 import { siteConfig } from '../data/siteConfig'
 import { SocialIcon } from './SocialIcon'
 
-const explore = [['About', '/about'], ['Services', '/services'], ['Portfolio', '/portfolio'], ['Testimonials', '/testimonials'], ['Contact', '/contact']]
+const explore = [['About', '/about'], ['Services', '/services'], ['Process', '/#process'], ['Portfolio', '/portfolio'], ['Testimonials', '/testimonials'], ['Contact', '/contact']]
 
 // One footer for every page: brand, page links, contact details and social profiles in separate columns.
 export function SiteFooter({ topId }: { topId: string }) {

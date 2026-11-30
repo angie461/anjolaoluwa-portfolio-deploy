@@ -1,7 +1,10 @@
-// Professional certifications. Entries render only when `verified` is true —
-// details below are partly legible from screenshots and await the owner
-// re-sending the certificate images. Do not set verified: true until the
-// name, issuer, date and credential ID/URL are confirmed against the image.
+// Professional certifications. Entries render only when `verified` is true.
+//
+// The two Udemy entries below were confirmed against the certificate images the
+// owner supplied on 2026-12-01 (saved in public/certificates/): name, issuer,
+// issue date, certificate number and certificate URL all read directly from the
+// images. Do not set verified: true on any other entry until its details have
+// been confirmed the same way.
 
 export type Certification = {
   name: string
@@ -16,6 +19,29 @@ export type Certification = {
 }
 
 export const certifications: Certification[] = [
+  {
+    name: 'Meta Advertising for Real Estate & Copywriting with ChatGPT',
+    issuer: 'Udemy',
+    dateIssued: 'November 26, 2026',
+    credentialId: 'UC-c62a5a73-8d7b-4a0e-b7cc-3825016f8cbb',
+    verifyUrl: 'https://ude.my/UC-c62a5a73-8d7b-4a0e-b7cc-3825016f8cbb',
+    badgeImage: '/certificates/meta-advertising-real-estate.jpg',
+    description: 'A 15-hour Udemy certificate of completion covering Meta advertising for real estate and ad copywriting with ChatGPT.',
+    verified: true,
+  },
+  {
+    name: 'n8n Automation: Build AI Agents, APIs & No-Code Workflows',
+    issuer: 'Udemy',
+    dateIssued: 'November 26, 2026',
+    credentialId: 'UC-e6f2d56a-d379-4896-86c7-15317ee95399',
+    verifyUrl: 'https://ude.my/UC-e6f2d56a-d379-4896-86c7-15317ee95399',
+    badgeImage: '/certificates/n8n-automation-ai-agents.jpg',
+    description: 'A 9-hour Udemy certificate of completion on building AI agents, API connections and no-code workflows in n8n.',
+    verified: true,
+  },
+  // Unverified: details below were read from earlier screenshots and have not
+  // been confirmed against a certificate image or a working verify link
+  // (the Coursera verify URL returned a 404 when checked on 2026-12-01).
   {
     name: 'Google Data Analytics Professional Certificate',
     issuer: 'Google · Coursera',

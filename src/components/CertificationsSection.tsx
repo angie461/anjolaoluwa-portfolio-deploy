@@ -17,7 +17,7 @@ export function CertificationsSection() {
         {certs.map((cert, i) => (
           <motion.article className="route-card" key={cert.name} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={appear} transition={{ duration: 0.4, delay: i * 0.05 }}>
             <span className="route-card-index">0{i + 1}</span>
-            {cert.badgeImage ? <img className="cert-badge" src={cert.badgeImage} alt={`${cert.name} badge`} loading="lazy" /> : <Award className="route-card-icon" size={25} />}
+            {cert.badgeImage ? <img className="cert-badge" src={cert.badgeImage} alt={`Certificate of completion: ${cert.name}`} loading="lazy" /> : <Award className="route-card-icon" size={25} />}
             <h2>{cert.name}</h2>
             <p>{cert.issuer} · {cert.dateIssued}{cert.expiry ? ` · Expires ${cert.expiry}` : ''}</p>
             {cert.credentialId && <p className="cert-id">Credential ID: {cert.credentialId}</p>}

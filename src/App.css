@@ -281,7 +281,7 @@ body{font-size:16px;line-height:1.65}
 .certs-section h2{font:600 clamp(30px,4vw,46px)/1.12 var(--font-head);letter-spacing:-.05em;margin:0 0 26px}
 .certs-section h2 em{color:var(--orange);font-style:normal}
 .certs-grid{margin-bottom:0}
-.cert-badge{width:72px;height:72px;object-fit:contain;margin-bottom:18px}
+.cert-badge{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid rgba(255,255,255,.14);border-radius:12px;margin-bottom:18px}
 .cert-id{font-size:11px;color:rgba(255,255,255,.5)}
 /* Cal inline embed fills the booking frame */
 .booking-cal{min-height:700px;background:#fff;border:1px solid var(--line)}

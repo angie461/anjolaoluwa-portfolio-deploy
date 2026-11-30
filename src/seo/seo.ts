@@ -185,9 +185,9 @@ export function getRouteMeta(rawPath: string): RouteMeta {
  if (study) return {
  ...base,
  title: `${study.title} Case Study | ${siteConfig.name}`,
- description: `${study.headline} How ${siteConfig.name} approached the strategy, features and UX decisions behind ${study.title}.`,
+ description: `${study.headline} ${study.description}`.slice(0, 158),
  jsonLd: graph(
- { '@type': 'CreativeWork', name: study.title, headline: study.headline, description: study.intro, url: base.canonical, author: personRef, image: `${SITE}${study.heroImage}` },
+ { '@type': 'CreativeWork', name: study.title, headline: study.headline, description: study.description, url: base.canonical, author: personRef, image: `${SITE}${study.heroImage}` },
  breadcrumbs([['Case Studies', '/case-studies'], [study.title, path]]),
  ),
  }

@@ -6,20 +6,37 @@ import { MediaGallery } from './MediaGallery'
 
 const appear = { hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }
 
-function Section({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) {
+// One numbered section of the case study. Every section is optional: a study
+// that has no strategy, journey or impact simply renders fewer of these.
+function Section({ number, eyebrow, title, children }: { number?: string; eyebrow: string; title: string; children: React.ReactNode }) {
   return (
     <motion.section
       className="cs-section"
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.1 }}
       variants={appear}
       transition={{ duration: 0.45 }}
     >
-      <p className="eyebrow">{eyebrow}</p>
+      <p className="eyebrow">{number ? `${number} · ${eyebrow}` : eyebrow}</p>
       <h2>{title}</h2>
       {children}
     </motion.section>
+  )
+}
+
+// Shared card list used by strategy pillars, UX decisions and intended impact.
+function CardGrid({ items, className }: { items: { title: string; body: string }[]; className?: string }) {
+  return (
+    <div className={className ?? 'cs-decisions'}>
+      {items.map((item, i) => (
+        <article key={item.title}>
+          <span>{String(i + 1).padStart(2, '0')}</span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </article>
+      ))}
+    </div>
   )
 }
 
@@ -28,142 +45,190 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
   const index = studies.findIndex(s => s.slug === study.slug)
   const prev = studies[index - 1]
   const next = studies[index + 1]
+  const closing = study.closing ?? { headline: 'Have a business idea that needs a better digital experience?', ctaLabel: 'Let’s build something.' }
+
   return (
     <>
-      <div className="case-hero section-wrap">
+      {/* 1. Project hero */}
+      <header className="case-hero section-wrap">
         <a className="back-link" href="/portfolio"><ArrowLeft size={15} /> Back to Projects</a>
         <p className="eyebrow">CASE STUDY · {study.category.toUpperCase()}</p>
         <h1>{study.title}</h1>
         <p className="route-lead">{study.headline}</p>
+        <p className="cs-hero-desc">{study.description}</p>
         <div className="tag-list">{study.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-      </div>
-      <div className="section-wrap cs-hero-media">
+      </header>
+      <motion.div className="section-wrap cs-hero-media" initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
         <img src={study.heroImage} alt={study.heroImageAlt} loading="eager" />
-      </div>
+      </motion.div>
+
       <div className="section-wrap case-content cs-content">
-        <Section eyebrow="OVERVIEW" title="What this project is about">
-          {study.overview?.map((para, i) => <p key={i}>{para}</p>)}
-          {study.intro && <p className="route-lead">{study.intro}</p>}
-          {study.facts && (
-            <dl className="cs-facts">
-              {study.facts.map(fact => (
-                <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
-              ))}
-            </dl>
-          )}
-        </Section>
-
-        {study.audiences && (
-          <Section eyebrow="WHO IT SERVES" title="Designed around real people">
-            <div className="cs-cards">
-              {study.audiences.map(audience => (
-                <article key={audience.title}><h3>{audience.title}</h3><p>{audience.body}</p></article>
-              ))}
-            </div>
-            {study.coreConcept && <p className="cs-concept"><strong>Core concept:</strong> {study.coreConcept}</p>}
-            {study.objective && <p className="cs-concept"><strong>Objective:</strong> {study.objective}</p>}
-          </Section>
-        )}
-
-        {(study.challengeIntro || study.challengeQuestions || study.challengeBody) && (
-          <Section eyebrow="THE CHALLENGE" title={study.challengeHeadline || 'The challenge'}>
-            {study.challengeIntro && <p>{study.challengeIntro}</p>}
-            {study.challengeQuestions && (
-              <ul className="check-list">
-                {study.challengeQuestions.map(q => <li key={q}><Check size={16} />{q}</li>)}
-              </ul>
+        {/* 2. Project overview */}
+        {study.overview && (
+          <Section number="01" eyebrow="PROJECT OVERVIEW" title="What this project is">
+            {study.overview.paragraphs.map(para => <p key={para}>{para}</p>)}
+            {study.overview.facts && (
+              <dl className="cs-facts">
+                {study.overview.facts.map(fact => (
+                  <div key={fact.label}><dt>{fact.label.toUpperCase()}</dt><dd>{fact.value}</dd></div>
+                ))}
+              </dl>
             )}
-            {study.challengeBody && <p>{study.challengeBody}</p>}
           </Section>
         )}
 
+        {/* 3. Challenge */}
+        {study.challenge && (
+          <Section number="02" eyebrow="THE CHALLENGE" title="The problem worth solving">
+            {study.challenge.intro.map(para => <p key={para}>{para}</p>)}
+            {study.challenge.groups && (
+              <div className="cs-challenge">
+                {study.challenge.groups.map(group => (
+                  <article key={group.label}>
+                    <span>{group.label}</span>
+                    <p>{group.question}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+            {study.challenge.presentedAs && (
+              <blockquote className="cs-pullquote">
+                <p>{study.challenge.presentedAs}</p>
+              </blockquote>
+            )}
+          </Section>
+        )}
+
+        {/* 4. Strategy */}
         {study.strategy && (
-          <Section eyebrow="STRATEGY" title="Three pillars guided every decision">
-            <div className="cs-pillars">
-              {study.strategy.map((pillar, i) => (
-                <article key={pillar.title}><span>0{i + 1}</span><h3>{pillar.title}</h3><p>{pillar.body}</p></article>
-              ))}
-            </div>
+          <Section number="03" eyebrow="THE STRATEGY" title="Three pillars behind the experience">
+            {study.strategy.intro && <p>{study.strategy.intro}</p>}
+            <CardGrid items={study.strategy.pillars} className="cs-pillars" />
           </Section>
         )}
 
+        {/* 5. Solution */}
+        {study.solution && (
+          <Section number="04" eyebrow="THE SOLUTION" title={study.solution.intro}>
+            {study.solution.body?.map(para => <p key={para}>{para}</p>)}
+          </Section>
+        )}
+
+        {/* 6. Features and functionality */}
         {study.features && (
-          <Section eyebrow="THE SOLUTION" title="Features that move visitors forward">
-            {study.solutionIntro && <p>{study.solutionIntro}</p>}
+          <Section number="05" eyebrow="FEATURES & FUNCTIONALITY" title="What the experience does">
+            {study.features.intro && <p>{study.features.intro}</p>}
             <div className="cs-features">
-              {study.features.map((feature, i) => (
+              {study.features.items.map((feature, i) => (
                 <article key={feature.title} className={i % 2 === 1 ? 'cs-feature-alt' : ''}>
                   <div>
+                    <span className="cs-feature-index">FEATURE {String(i + 1).padStart(2, '0')}</span>
                     <h3>{feature.title}</h3>
-                    <p>{feature.body}</p>
+                    {feature.body && <p>{feature.body}</p>}
                     {feature.bullets && (
                       <ul className="check-list">
-                        {feature.bullets.map(b => <li key={b}><Check size={16} />{b}</li>)}
+                        {feature.bullets.map(bullet => <li key={bullet}><Check size={16} />{bullet}</li>)}
                       </ul>
                     )}
+                    {feature.note && <p className="cs-note">{feature.note}</p>}
                   </div>
                   {feature.image ? (
-                    <img src={feature.image} alt={feature.imageAlt || `${feature.title} screenshot`} loading="lazy" />
+                    <figure className="cs-feature-media">
+                      <img src={feature.image} alt={feature.imageAlt || `${feature.title} screenshot`} loading="lazy" />
+                      {feature.imageCaption && <figcaption>{feature.imageCaption}</figcaption>}
+                    </figure>
                   ) : feature.placeholder ? (
                     <div className="media-empty"><span>SCREENSHOT PLACEHOLDER</span><p>{feature.placeholder}</p></div>
                   ) : null}
                 </article>
               ))}
             </div>
+            {study.features.audienceCards && (
+              <div className="cs-audiences-wrap">
+                <h3 className="cs-subhead">Audience-specific journeys</h3>
+                <div className="cs-audiences">
+                  {study.features.audienceCards.map(card => (
+                    <article key={card.title}>
+                      <h4>{card.title}</h4>
+                      <p className="cs-audience-tagline">{card.tagline}</p>
+                      <ul className="check-list">
+                        {card.bullets.map(bullet => <li key={bullet}><Check size={16} />{bullet}</li>)}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+                {study.features.audienceNote && <p className="cs-note">{study.features.audienceNote}</p>}
+              </div>
+            )}
           </Section>
         )}
 
+        {/* 7. UX and design decisions */}
         {study.uxDecisions && (
-          <Section eyebrow="UX DECISIONS" title="Deliberate choices, explained">
-            <div className="cs-decisions">
-              {study.uxDecisions.map((decision, i) => (
-                <article key={decision.title}><span>0{i + 1}</span><h3>{decision.title}</h3><p>{decision.body}</p></article>
-              ))}
-            </div>
+          <Section number="06" eyebrow="UX & DESIGN DECISIONS" title="Deliberate choices, explained">
+            {study.uxDecisions.intro && <p>{study.uxDecisions.intro}</p>}
+            <CardGrid items={study.uxDecisions.items} />
           </Section>
         )}
 
+        {/* 8. User journey */}
         {study.journey && (
-          <Section eyebrow="USER JOURNEY" title="Four steps from curious to informed">
+          <Section number="07" eyebrow="USER JOURNEY" title="How a visitor moves through it">
+            {study.journey.intro && <p>{study.journey.intro}</p>}
             <ol className="cs-journey">
-              {study.journey.map((step, i) => (
-                <li key={step.title}><span>Step {i + 1}</span><h3>{step.title}</h3><p>{step.body}</p></li>
+              {study.journey.steps.map((step, i) => (
+                <li key={step.title}>
+                  <span>STEP {String(i + 1).padStart(2, '0')}</span>
+                  <h3>{step.title}</h3>
+                  {step.body && <p>{step.body}</p>}
+                  {step.options && <div className="cs-journey-options">{step.options.map(option => <span key={option}>{option}</span>)}</div>}
+                </li>
               ))}
             </ol>
+            {study.journey.note && <p className="cs-note">{study.journey.note}</p>}
           </Section>
         )}
 
-        {study.intendedResults && (
-          <div className="case-outcomes">
-            <p className="eyebrow">INTENDED OUTCOMES</p>
-            <p className="route-note">These are design goals for the concept — not measured results.</p>
-            {study.intendedResults.map(item => (
-              <div key={item.title}><h3>{item.title}</h3><p>{item.body}</p></div>
-            ))}
-          </div>
-        )}
-
-        {(study.closingHeadline || study.closingBody) && (
-          <section className="route-cta cs-closing">
-            <div className="section-wrap">
-              <div>
-                <p className="eyebrow">LET’S BUILD SOMETHING USEFUL</p>
-                <h2>{study.closingHeadline || 'Have a business idea that needs a better digital experience?'}</h2>
-                {study.closingBody && <p>{study.closingBody}</p>}
-              </div>
-              <div className="cs-closing-actions">
-                <a className="button" href="/contact">{study.closingCtaLabel || 'Let’s build something.'} <ArrowUpRight size={17} /></a>
-                {siteConfig.bookingUrl && (
-                  <a className="inline-link" href="/contact#book"><CalendarDays size={16} /> Book a discovery call <ArrowUpRight size={15} /></a>
-                )}
-              </div>
+        {/* 9. Screenshots and visual demonstrations */}
+        {study.gallery && study.gallery.items.length > 0 && (
+          <Section number="08" eyebrow="SCREENSHOTS" title="Screenshots and visual demonstrations">
+            {study.gallery.intro && <p>{study.gallery.intro}</p>}
+            <div className="cs-gallery">
+              <MediaGallery title={`${study.title} screenshots`} items={study.gallery.items.map(item => ({ src: item.src, alt: item.alt }))} />
             </div>
-          </section>
+          </Section>
         )}
 
+        {/* 10. Intended impact */}
+        {study.intendedImpact && (
+          <Section number="09" eyebrow="RESULTS" title="Results">
+            {study.intendedImpact.note && <p className="route-note">{study.intendedImpact.note}</p>}
+            <CardGrid items={study.intendedImpact.items} />
+          </Section>
+        )}
+
+        {/* 11. Closing CTA */}
+        <section className="route-cta cs-closing">
+          <div className="section-wrap">
+            <div>
+              <p className="eyebrow">LET’S BUILD SOMETHING USEFUL</p>
+              <h2>{closing.headline}</h2>
+              <p>{study.title} shows what careful digital thinking can do for a business. If your idea needs that same clarity, let’s talk.</p>
+            </div>
+            <div className="cs-closing-actions">
+              <a className="button" href={closing.href ?? '/contact'}>{closing.ctaLabel} <ArrowUpRight size={17} /></a>
+              {siteConfig.bookingUrl && (
+                <a className="inline-link" href="/contact#book"><CalendarDays size={16} /> Book a discovery call <ArrowUpRight size={15} /></a>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* 12. Previous / next project */}
         {(prev || next) && (
           <nav className="cs-prevnext" aria-label="More case studies">
             {prev ? <a href={`/case-studies/${prev.slug}`}><ArrowLeft size={15} /> {prev.title}</a> : <span />}
+            <a className="cs-all" href="/case-studies">All case studies</a>
             {next ? <a href={`/case-studies/${next.slug}`}>{next.title} <ArrowRight size={15} /></a> : <span />}
           </nav>
         )}

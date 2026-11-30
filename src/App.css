@@ -222,6 +222,37 @@ body{font-size:16px;line-height:1.65}
 .cs-prevnext{display:flex;justify-content:space-between;gap:16px;padding:40px 0 70px}
 .cs-prevnext a{display:inline-flex;align-items:center;gap:8px;color:var(--orange);font-size:13px}
 .cs-index-gallery{padding-bottom:100px}
+/* Case study: brief structure additions */
+.cs-hero-desc{font-size:15px;line-height:1.75;color:var(--muted);max-width:620px;margin:14px 0 22px}
+.cs-challenge{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.cs-challenge article{border:1px solid var(--line);padding:20px 22px;background:rgba(255,255,255,.015)}
+.cs-challenge span{font-size:9px;letter-spacing:.16em;color:var(--orange);display:block;margin-bottom:10px;text-transform:uppercase}
+.cs-challenge p{margin:0;font-size:14px;line-height:1.7;color:rgba(255,255,255,.85)}
+.cs-pullquote{border-left:2px solid var(--orange);margin:30px 0 0;padding:6px 0 6px 26px;max-width:780px}
+.cs-pullquote p{font:500 clamp(20px,2.6vw,28px)/1.5 var(--font-head);letter-spacing:-.03em;color:rgba(255,255,255,.9);margin:0}
+.cs-audiences-wrap{margin-top:34px;border-top:1px solid var(--line);padding-top:28px}
+.cs-subhead{font:600 18px/1.4 var(--font-head);margin:0 0 16px}
+.cs-audiences{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cs-audiences article{border:1px solid var(--line);padding:22px;background:rgba(255,255,255,.015)}
+.cs-audiences h4{font:600 17px/1.4 var(--font-head);margin:0 0 6px}
+.cs-audience-tagline{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin:0 0 12px}
+.cs-audiences .check-list li{font-size:13px}
+.cs-feature-index{font-size:9px;letter-spacing:.16em;color:var(--orange);display:block;margin-bottom:10px}
+.cs-feature-media{margin:0}
+.cs-feature-media figcaption{font-size:10px;line-height:1.6;color:rgba(255,255,255,.45);margin-top:10px}
+.cs-journey-options{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cs-journey-options span{border:1px solid rgba(254,107,53,.45);color:var(--orange);padding:5px 9px;font-size:10px;letter-spacing:.05em}
+.cs-note{font-size:12px;line-height:1.7;color:var(--muted);max-width:720px;margin-top:16px;border-left:1px solid var(--line);padding-left:14px}
+.cs-gallery{margin-top:26px}
+.cs-gallery .media-thumb{aspect-ratio:16/10}
+.cs-gallery .media-thumb img{height:100%;object-fit:cover;object-position:top}
+.cs-all{color:rgba(255,255,255,.5)!important}
+/* Homepage selected work: four cards, two per row */
+.project-grid-four{grid-template-columns:repeat(2,1fr)}
+.project-art-link{display:block}
+.project-info h3 a{color:inherit}
+.project-info h3 a:hover{color:var(--orange)}
+.project-service-link{font-size:10px!important;color:rgba(255,255,255,.45)!important}
 /* Blog pages */
 .blog-controls{display:grid;gap:18px;margin-bottom:34px}
 .blog-search{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:12px 16px;max-width:420px}
@@ -265,5 +296,10 @@ body{font-size:16px;line-height:1.65}
 .blog-featured{grid-template-columns:1fr}
 .cs-closing-actions{justify-items:start}
 .booking-cal{min-height:760px}
+.project-grid-four{grid-template-columns:1fr}
+.cs-challenge{grid-template-columns:1fr}
+.cs-audiences{grid-template-columns:1fr}
+.cs-prevnext{flex-wrap:wrap}
+.cs-prevnext .cs-all{order:3;width:100%;padding-top:8px}
 }
 @media(max-width:420px){.cs-journey{grid-template-columns:1fr}}

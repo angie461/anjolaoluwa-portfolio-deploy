@@ -28,7 +28,36 @@ const values = [
 ]
 
 const appear = { hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }
-const featuredSamples = [getPortfolioSamples('crm-automation')[0]!, getPortfolioSamples('email-marketing')[0]!, getPortfolioSamples('integrations')[0]!]
+// Homepage "Selected work" cards. Each one opens its case study; the matching
+// screenshots stay in the portfolio galleries (src/data/portfolioSamples.ts).
+const firstSample = (category: string) => {
+  const group = getPortfolioSamples().find(g => g.category === category)
+  const item = group?.items.find(media => media.kind === 'image')
+  return { src: item?.src ?? '', alt: item?.alt ?? `${category} sample` }
+}
+const featuredWork = [
+  {
+    key: 'renograte',
+    category: 'Real Estate / PropTech',
+    title: 'Renograte',
+    description: 'Renovation-integrated real estate: a website experience that presents property potential, not just current condition.',
+    href: '/case-studies/renograte',
+    service: 'websites-funnels',
+    media: { src: '/projects/websites/re%209.jpg', alt: 'Renograte real estate platform homepage' },
+  },
+  ...([['Workflow Builds', 'automation-workflow-builds', 'crm-automation', 'CRM & Automation'], ['Abandoned Cart', 'abandoned-cart-emails', 'email-marketing', 'Email Marketing'], ['Platform Integrations', 'platform-integrations', 'integrations', 'API & Integrations']] as const).map(([category, slug, service, label]) => {
+    const group = getPortfolioSamples().find(g => g.category === category)
+    return {
+      key: slug,
+      category: label,
+      title: group?.title ?? category,
+      description: group?.description ?? '',
+      href: `/case-studies/${slug}`,
+      service,
+      media: firstSample(category),
+    }
+  }),
+]
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -84,7 +113,7 @@ function HomePage() {
 
       <section className="platforms section-wrap section-pad"><div className="platform-intro"><p className="eyebrow">TOOLS I WORK WITH</p><h2>A connected <em>toolkit.</em></h2><p>Choosing the right platform for the job—and making it work with the rest of your stack.</p></div><div className="platform-marquee"><div className="platform-grid">{[...platforms, ...platforms].map((name, i) => <span className="platform-chip" key={`${name}-${i}`} aria-hidden={i >= platforms.length}><i>{String((i % platforms.length) + 1).padStart(2, '0')}</i>{name}</span>)}</div></div></section>
 
-      <section id="work" className="work section-pad"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">SELECTED WORK</p><h2>Real samples & <em>capabilities.</em></h2></div><p>Supplied screenshots and walkthroughs from CRM, email marketing and automation work. Browse all samples by category.</p></div><div className="project-grid">{featuredSamples.map((group, i) => <motion.article className="project-card" key={`${group.service}-${group.category}`} whileHover={{ y: -5 }} transition={{ duration: .22 }}><div className={`project-art project-art-${i + 1}`}><span className="project-id">{group.category.toUpperCase()}</span><MediaGallery title={`${group.title} featured samples`} items={group.items.slice(0, 1)} /><span className="art-note">SUPPLIED<br />SAMPLE</span></div><div className="project-info"><p className="eyebrow">{services.find(service => service.slug === group.service)?.title}</p><h3>{group.title}</h3><p>{group.description}</p><div className="project-bottom"><a href={`/services/${group.service}`} className="inline-link">Explore service <ArrowUpRight size={18} /></a></div></div></motion.article>)}</div><a className="inline-link all-projects-link" href="/portfolio">Explore all portfolio samples <ArrowUpRight size={16} /></a><p style={{marginTop: '18px'}}><a className="inline-link" href="/case-studies/renograte">Read the Renograte case study <ArrowUpRight size={16} /></a></p></div></section>
+      <section id="work" className="work section-pad"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">SELECTED WORK</p><h2>Real samples & <em>capabilities.</em></h2></div><p>Supplied screenshots and walkthroughs from CRM, email marketing and automation work. Browse all samples by category.</p></div><div className="project-grid project-grid-four">{featuredWork.map((item, i) => <motion.article className="project-card" key={item.key} whileHover={{ y: -5 }} transition={{ duration: .22 }}><a className="project-art-link" href={item.href}><div className={`project-art project-art-${(i % 3) + 1}`}><span className="project-id">{item.category.toUpperCase()}</span><MediaGallery title={`${item.title} featured sample`} items={[item.media]} /><span className="art-note">SUPPLIED<br />SAMPLE</span></div></a><div className="project-info"><p className="eyebrow">{services.find(service => service.slug === item.service)?.title}</p><h3><a href={item.href}>{item.title}</a></h3><p>{item.description}</p><div className="project-bottom"><a href={item.href} className="inline-link">Read case study <ArrowUpRight size={18} /></a><a href={`/services/${item.service}`} className="inline-link project-service-link">Service <ArrowUpRight size={15} /></a></div></div></motion.article>)}</div><a className="inline-link all-projects-link" href="/portfolio">Explore all portfolio samples <ArrowUpRight size={16} /></a></div></section>
 
       <section className="value-section section-pad"><div className="section-wrap value-layout"><div><p className="eyebrow">WHY WORK WITH ME</p><h2>Clear thinking.<br /><em>Careful doing.</em></h2><p className="value-intro">I bring marketing and technology together to solve the actual problem in front of your business.</p></div><div className="value-grid">{values.map(({ icon: Icon, title, text }, i) => <article className="value-item" key={title}><span>0{i + 1}</span><Icon size={21} /><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
 

@@ -3,7 +3,7 @@ import './App.css'
 import { motion } from 'framer-motion'
 import { siteConfig } from './data/siteConfig'
 import { featuredReviews, platforms, services } from './data/content'
-import { AboutPage, ContactPage, NotFound, PageShell, PortfolioPage, ServicesNavMenu, ServicesPage, TestimonialsPage } from './RoutePages'
+import { AboutPage, BlogArticlePage, BlogIndexPage, CaseStudiesIndexPage, CaseStudyDetailPage, ContactPage, NotFound, PageShell, PortfolioPage, ServicesNavMenu, ServicesPage, TestimonialsPage } from './RoutePages'
 import { getPortfolioSamples } from './data/portfolioSamples'
 import { MediaGallery } from './components/MediaGallery'
 import { SocialIcon } from './components/SocialIcon'
@@ -44,7 +44,7 @@ function HomePage() {
             {[['Home', '/'], ['About', '/about']].map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
             <ServicesNavMenu key={menuOpen ? 'menu-open' : 'menu-closed'} onNavigate={closeMenu} />
 <a href="/#process" onClick={closeMenu}>Process</a>
-            {[['Portfolio', '/portfolio'], ['Testimonials', '/testimonials'], ['Contact', '/contact']].map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
+            {[['Portfolio', '/portfolio'], ['Case Studies', '/case-studies'], ['Blog', '/blog'], ['Testimonials', '/testimonials'], ['Contact', '/contact']].map(([label, href]) => <a key={label} href={href} onClick={closeMenu}>{label}</a>)}
           </div>
           <a className="button button-small nav-cta" href="/contact" onClick={closeMenu}><span className="nav-cta-full">Let’s Work Together</span><span className="nav-cta-short">Let’s Talk</span> <ArrowUpRight size={16} /></a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
@@ -84,7 +84,7 @@ function HomePage() {
 
       <section className="platforms section-wrap section-pad"><div className="platform-intro"><p className="eyebrow">TOOLS I WORK WITH</p><h2>A connected <em>toolkit.</em></h2><p>Choosing the right platform for the job—and making it work with the rest of your stack.</p></div><div className="platform-marquee"><div className="platform-grid">{[...platforms, ...platforms].map((name, i) => <span className="platform-chip" key={`${name}-${i}`} aria-hidden={i >= platforms.length}><i>{String((i % platforms.length) + 1).padStart(2, '0')}</i>{name}</span>)}</div></div></section>
 
-      <section id="work" className="work section-pad"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">SELECTED WORK</p><h2>Real samples & <em>capabilities.</em></h2></div><p>Supplied screenshots and walkthroughs from CRM, email marketing and automation work. Browse all samples by category.</p></div><div className="project-grid">{featuredSamples.map((group, i) => <motion.article className="project-card" key={`${group.service}-${group.category}`} whileHover={{ y: -5 }} transition={{ duration: .22 }}><div className={`project-art project-art-${i + 1}`}><span className="project-id">{group.category.toUpperCase()}</span><MediaGallery title={`${group.title} featured samples`} items={group.items.slice(0, 1)} /><span className="art-note">SUPPLIED<br />SAMPLE</span></div><div className="project-info"><p className="eyebrow">{services.find(service => service.slug === group.service)?.title}</p><h3>{group.title}</h3><p>{group.description}</p><div className="project-bottom"><a href={`/services/${group.service}`} className="inline-link">Explore service <ArrowUpRight size={18} /></a></div></div></motion.article>)}</div><a className="inline-link all-projects-link" href="/portfolio">Explore all portfolio samples <ArrowUpRight size={16} /></a></div></section>
+      <section id="work" className="work section-pad"><div className="section-wrap"><div className="section-heading"><div><p className="eyebrow">SELECTED WORK</p><h2>Real samples & <em>capabilities.</em></h2></div><p>Supplied screenshots and walkthroughs from CRM, email marketing and automation work. Browse all samples by category.</p></div><div className="project-grid">{featuredSamples.map((group, i) => <motion.article className="project-card" key={`${group.service}-${group.category}`} whileHover={{ y: -5 }} transition={{ duration: .22 }}><div className={`project-art project-art-${i + 1}`}><span className="project-id">{group.category.toUpperCase()}</span><MediaGallery title={`${group.title} featured samples`} items={group.items.slice(0, 1)} /><span className="art-note">SUPPLIED<br />SAMPLE</span></div><div className="project-info"><p className="eyebrow">{services.find(service => service.slug === group.service)?.title}</p><h3>{group.title}</h3><p>{group.description}</p><div className="project-bottom"><a href={`/services/${group.service}`} className="inline-link">Explore service <ArrowUpRight size={18} /></a></div></div></motion.article>)}</div><a className="inline-link all-projects-link" href="/portfolio">Explore all portfolio samples <ArrowUpRight size={16} /></a><p style={{marginTop: '18px'}}><a className="inline-link" href="/case-studies/renograte">Read the Renograte case study <ArrowUpRight size={16} /></a></p></div></section>
 
       <section className="value-section section-pad"><div className="section-wrap value-layout"><div><p className="eyebrow">WHY WORK WITH ME</p><h2>Clear thinking.<br /><em>Careful doing.</em></h2><p className="value-intro">I bring marketing and technology together to solve the actual problem in front of your business.</p></div><div className="value-grid">{values.map(({ icon: Icon, title, text }, i) => <article className="value-item" key={title}><span>0{i + 1}</span><Icon size={21} /><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
 
@@ -140,7 +140,11 @@ if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: window
   else if (path.startsWith('/services/')) content = <ServicesPage slug={path.split('/')[2]} />
   else if (path === '/portfolio') content = <PortfolioPage />
   else if (path.startsWith('/portfolio/')) { const [, , slug, projectSlug] = path.split('/'); content = <PortfolioPage slug={slug} projectSlug={projectSlug} /> }
-  else if (path === '/contact') content = <ContactPage />
+  else if (path === '/case-studies') content = <CaseStudiesIndexPage />
+ else if (path.startsWith('/case-studies/')) content = <CaseStudyDetailPage slug={path.split('/')[2]} />
+ else if (path === '/blog') content = <BlogIndexPage />
+ else if (path.startsWith('/blog/')) content = <BlogArticlePage slug={path.split('/')[2]} />
+ else if (path === '/contact') content = <ContactPage />
   else if (path === '/testimonials') content = <TestimonialsPage />
   else content = <NotFound />
   return <PageShell><motion.div key={path} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .26 }}>{content}</motion.div></PageShell>

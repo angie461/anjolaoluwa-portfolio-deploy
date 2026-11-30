@@ -5,6 +5,8 @@ import { siteConfig } from '../data/siteConfig'
 import { platforms, processSteps, services, type Service } from '../data/content'
 import { getPortfolioSamples } from '../data/portfolioSamples'
 import { pageSeo, serviceSeo, type Faq } from '../data/seoContent'
+import { getCaseStudies } from '../data/caseStudies'
+import { getPublishedPosts } from '../data/blog'
 
 const SITE = siteConfig.siteUrl
 const OG_IMAGE = `${SITE}/profile.jpg`
@@ -32,6 +34,8 @@ export function getRoutes(): string[] {
   return [
     '/', '/about', '/services', ...services.map(s => `/services/${s.slug}`),
     '/portfolio', ...services.map(s => `/portfolio/${s.slug}`),
+ '/case-studies', ...getCaseStudies().map(s => `/case-studies/${s.slug}`),
+ '/blog', ...getPublishedPosts().map(p => `/blog/${p.slug}`),
     '/testimonials', '/contact',
   ]
 }
@@ -171,7 +175,46 @@ export function getRouteMeta(rawPath: string): RouteMeta {
     }
   }
 
-  if (path === '/testimonials') return { ...base, ...pageSeo.testimonials, jsonLd: graph(breadcrumbs([['Testimonials', '/testimonials']])) }
+  if (path === '/case-studies') return {
+ ...base, ...pageSeo.caseStudies,
+ jsonLd: graph(breadcrumbs([['Case Studies', '/case-studies']])),
+ }
+
+ if (section === 'case-studies' && slug) {
+ const study = getCaseStudies().find(cs => cs.slug === slug)
+ if (study) return {
+ ...base,
+ title: `${study.title} Case Study | ${siteConfig.name}`,
+ description: `${study.headline} How ${siteConfig.name} approached the strategy, features and UX decisions behind ${study.title}.`,
+ jsonLd: graph(
+ { '@type': 'CreativeWork', name: study.title, headline: study.headline, description: study.intro, url: base.canonical, author: personRef, image: `${SITE}${study.heroImage}` },
+ breadcrumbs([['Case Studies', '/case-studies'], [study.title, path]]),
+ ),
+ }
+ }
+
+ if (path === '/blog') return {
+ ...base, ...pageSeo.blog,
+ jsonLd: graph(
+ { '@type': 'Blog', name: pageSeo.blog.title, url: base.canonical, description: pageSeo.blog.description, author: personRef },
+ breadcrumbs([['Blog', '/blog']]),
+ ),
+ }
+
+ if (section === 'blog' && slug) {
+ const post = getPublishedPosts().find(bp => bp.slug === slug)
+ if (post) return {
+ ...base,
+ title: `${post.title} | ${siteConfig.name}`,
+ description: post.excerpt,
+ jsonLd: graph(
+ { '@type': 'BlogPosting', headline: post.title, description: post.excerpt, datePublished: post.date, url: base.canonical, author: personRef, image: post.cover ? `${SITE}${post.cover}` : OG_IMAGE },
+ breadcrumbs([['Blog', '/blog'], [post.title, path]]),
+ ),
+ }
+ }
+
+ if (path === '/testimonials') return { ...base, ...pageSeo.testimonials, jsonLd: graph(breadcrumbs([['Testimonials', '/testimonials']])) }
   if (path === '/contact') return {
     ...base, ...pageSeo.contact,
     jsonLd: graph({ '@type': 'ContactPage', url: base.canonical, name: pageSeo.contact.title, about: personRef }, breadcrumbs([['Contact', '/contact']])),
@@ -260,6 +303,10 @@ export function renderLlmsTxt(): string {
     line('/about', 'About'),
     line('/services', 'Services overview'),
     line('/portfolio', 'Portfolio'),
+ line('/case-studies', 'Case studies'),
+ ...getCaseStudies().map(cs => line(`/case-studies/${cs.slug}`, `${cs.title} case study`)),
+ line('/blog', 'Blog'),
+ ...getPublishedPosts().map(bp => line(`/blog/${bp.slug}`, bp.title)),
     ...services.filter(s => hasPortfolioSamples(s.slug)).map(s => line(`/portfolio/${s.slug}`, `${s.title} portfolio`)),
     line('/testimonials', 'Client reviews'),
     line('/contact', 'Contact and booking'),

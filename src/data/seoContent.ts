@@ -5,7 +5,7 @@
 export type Faq = { question: string; answer: string }
 export type PageSeo = { title: string; description: string }
 
-export const pageSeo: Record<'home' | 'about' | 'services' | 'portfolio' | 'testimonials' | 'contact' | 'notFound', PageSeo> = {
+export const pageSeo: Record<'home' | 'about' | 'services' | 'portfolio' | 'caseStudies' | 'blog' | 'testimonials' | 'contact' | 'notFound', PageSeo> = {
   home: {
     title: 'Anjolaoluwa Adekola | CRM, Automation & Digital Marketing Specialist',
     description: 'Anjolaoluwa Adekola is a CRM, automation and digital marketing specialist who helps businesses connect their tools, automate their work and grow online.',
@@ -22,7 +22,15 @@ export const pageSeo: Record<'home' | 'about' | 'services' | 'portfolio' | 'test
     title: 'Portfolio: CRM, Email & Automation Work | Anjolaoluwa Adekola',
     description: 'Real screenshots and video walkthroughs of CRM, automation workflow, integration, email marketing and website work by Anjolaoluwa Adekola, grouped by service.',
   },
-  testimonials: {
+  caseStudies: {
+ title: 'Case Studies: Real Projects Explained | Anjolaoluwa Adekola',
+ description: 'In-depth case studies by Anjolaoluwa Adekola: the challenge, strategy, features and UX decisions behind selected CRM, website and automation projects.',
+ },
+ blog: {
+ title: 'Blog: CRM, Automation & Marketing Notes | Anjolaoluwa Adekola',
+ description: 'Practical notes by Anjolaoluwa Adekola on CRM, automation, integrations, email marketing and websites — written from real project work and experience.',
+ },
+ testimonials: {
     title: 'Client Reviews & Testimonials | Anjolaoluwa Adekola',
     description: 'Read verified Upwork reviews and watch a client video testimonial for Anjolaoluwa Adekola’s GoHighLevel, CRM, automation and email marketing work, unedited.',
   },

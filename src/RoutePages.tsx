@@ -10,10 +10,15 @@ import { BookingEmbed } from './components/BookingEmbed'
 import { TestimonialCard } from './components/TestimonialCard'
 import { SiteFooter } from './components/SiteFooter'
 import { processSteps, type Project } from './data/content'
+import { getCaseStudy } from './data/caseStudies'
+import { getPost } from './data/blog'
+import { CaseStudiesIndex, CaseStudyArticle } from './components/CaseStudyPage'
+import { BlogArticleContent, BlogIndexContent } from './components/BlogPages'
+import { CertificationsSection } from './components/CertificationsSection'
 import { getPortfolioSamples } from './data/portfolioSamples'
 import { getServiceFaqs } from './seo/seo'
 
-const navItems = [['Home', '/'], ['About', '/about'], ['Portfolio', '/portfolio'], ['Testimonials', '/testimonials'], ['Contact', '/contact']]
+const navItems = [['Home', '/'], ['About', '/about'], ['Portfolio', '/portfolio'], ['Case Studies', '/case-studies'], ['Blog', '/blog'], ['Testimonials', '/testimonials'], ['Contact', '/contact']]
 // In the mobile menu the services list starts expanded (the parent remounts this via `key` each time the
 // menu opens); the arrow collapses it. On desktop it stays a hover dropdown.
 const isMobileNav = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches
@@ -46,7 +51,7 @@ function ContactCta({ title = 'Have a project in mind?', href = '/contact' }: { 
 
 export function AboutPage() {
   const services = contentRepository.getServices()
-  return <><PageIntro eyebrow="ABOUT ANJOLAOLUWA" title={<>Marketing meets <em>systems thinking.</em></>} copy="I help businesses improve the way they attract, serve and retain customers by bringing digital marketing and technology together." /><section className="section-wrap about-detail"><div className="about-photo"><img src="/profile.jpg" alt={`Portrait of ${siteConfig.name}, ${siteConfig.jobTitle}`} loading="lazy" /></div><div><p className="eyebrow">MY APPROACH</p><h2>Understand the work. <em>Make it work better.</em></h2><p>I work across digital marketing, CRM, automation, integrations and web experiences. My process starts with listening: understanding how your business works, where people get stuck and what a useful improvement would look like.</p><p>Then I shape a practical solution, connect the right tools and pay attention to the experience for both your team and your customers. The goal is thoughtful technology that supports real business needs.</p><h3>Areas of focus</h3><div className="expertise-strip">{services.map(s => <a key={s.slug} href={`/services/${s.slug}`}>{s.title}<ArrowUpRight size={13} /></a>)}</div><p className="about-values"><Check size={16} /> Clear communication <Check size={16} /> Careful execution <Check size={16} /> Practical outcomes</p></div></section><ContactCta title="Let’s make your systems work harder." /></>
+  return <><PageIntro eyebrow="ABOUT ANJOLAOLUWA" title={<>Marketing meets <em>systems thinking.</em></>} copy="I help businesses improve the way they attract, serve and retain customers by bringing digital marketing and technology together." /><section className="section-wrap about-detail"><div className="about-photo"><img src="/profile.jpg" alt={`Portrait of ${siteConfig.name}, ${siteConfig.jobTitle}`} loading="lazy" /></div><div><p className="eyebrow">MY APPROACH</p><h2>Understand the work. <em>Make it work better.</em></h2><p>I work across digital marketing, CRM, automation, integrations and web experiences. My process starts with listening: understanding how your business works, where people get stuck and what a useful improvement would look like.</p><p>Then I shape a practical solution, connect the right tools and pay attention to the experience for both your team and your customers. The goal is thoughtful technology that supports real business needs.</p><h3>Areas of focus</h3><div className="expertise-strip">{services.map(s => <a key={s.slug} href={`/services/${s.slug}`}>{s.title}<ArrowUpRight size={13} /></a>)}</div><p className="about-values"><Check size={16} /> Clear communication <Check size={16} /> Careful execution <Check size={16} /> Practical outcomes</p></div></section><CertificationsSection /><ContactCta title="Let’s make your systems work harder." /></>
 }
 
 export function ServicesPage({ slug }: { slug?: string }) {
@@ -108,6 +113,26 @@ export function ContactPage() {
 export function TestimonialsPage() {
   const testimonials = contentRepository.getTestimonials()
   return <><PageIntro eyebrow="TESTIMONIALS" title={<>Client experiences, <em>in their words.</em></>} copy="A video review and verified feedback from Upwork clients, quoted exactly as they wrote it." /><section className="section-wrap testimonial-library">{testimonials.length ? testimonials.map((item, index) => <TestimonialCard key={`${item.youtube || item.proof || item.name}-${index}`} item={item} />) : <div className="media-empty"><span>NO CLIENT FEEDBACK ADDED</span><p>Client reviews will appear here.</p></div>}</section><ContactCta /></>
+}
+
+export function CaseStudiesIndexPage() {
+ return <><PageIntro eyebrow="CASE STUDIES" title={<>Projects, <em>explained end to end.</em></>} copy="In-depth stories behind selected work: the challenge, the strategy, the decisions and what each project was designed to achieve." /><CaseStudiesIndex /><ContactCta title="Have a similar challenge? Let’s talk." /></>
+}
+
+export function CaseStudyDetailPage({ slug }: { slug: string }) {
+ const study = getCaseStudy(slug)
+ if (!study) return <NotFound />
+ return <><CaseStudyArticle study={study} /><ContactCta title="Have a similar challenge? Let’s talk." /></>
+}
+
+export function BlogIndexPage() {
+ return <><PageIntro eyebrow="BLOG" title={<>Notes on systems, <em>marketing & automation.</em></>} copy="Practical thinking on CRM, automation, integrations and digital marketing — written from real project work." /><section className="section-wrap blog-index"><BlogIndexContent /></section><ContactCta /></>
+}
+
+export function BlogArticlePage({ slug }: { slug: string }) {
+ const post = getPost(slug)
+ if (!post) return <NotFound />
+ return <><BlogArticleContent slug={slug} /></>
 }
 
 export function NotFound() { return <><PageIntro eyebrow="PAGE NOT FOUND" title={<>Let’s get you <em>back on track.</em></>} copy="That page may have moved. Explore the services or portfolio, or get in touch." /><div className="section-wrap not-found-links"><a className="button" href="/">Back home <ArrowLeft size={16} /></a><a className="inline-link" href="/portfolio">Explore portfolio <ChevronRight size={16} /></a></div></> }

@@ -31,3 +31,8 @@ dist-ssr
 
 # Private notes for Claude Code (kept off the public repo)
 CLAUDE.md
+AGENTS.md
+BUILD_LOG.md
+
+# Private AI notes and state
+.claude/state/

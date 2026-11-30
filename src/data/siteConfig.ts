@@ -24,8 +24,8 @@ export const siteConfig = {
   ],
   // Web3Forms access key (public by design; it only routes messages to the email above). Leave '' to disable sending.
   formAccessKey: '29f395ba-48df-40a2-8383-379e2ef7bd4c',
-  // Google Calendar appointment schedule embed link (the src from 'Inline booking page'). Leave '' to hide the booking section.
-  bookingUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ol23f9itbWt82Dc3hcBJvS8m1rMNOtmt5ZyrsgWn2Kizc4AryWs0LLykGVHthDb3-VzRzBTQ2?gv=true',
+  // Cal.com discovery call link. Leave '' to hide the booking section.
+  bookingUrl: 'https://cal.com/adekola-anjolaoluwa-blessing/discovery-call',
 }
 
 // Contact details supplied and verified by the site owner.

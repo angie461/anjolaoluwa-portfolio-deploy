@@ -46,6 +46,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
   const prev = studies[index - 1]
   const next = studies[index + 1]
   const closing = study.closing ?? { headline: 'Have a business idea that needs a better digital experience?', ctaLabel: 'Let’s build something.' }
+  const closingBody = closing.body ?? [`${study.title} shows what careful digital thinking can do for a business. If your idea needs that same clarity, let’s talk.`]
 
   return (
     <>
@@ -101,7 +102,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
 
         {/* 4. Strategy */}
         {study.strategy && (
-          <Section number="03" eyebrow="THE STRATEGY" title="Three pillars behind the experience">
+          <Section number="03" eyebrow="THE STRATEGY" title={study.strategy.title ?? 'Three pillars behind the experience'}>
             {study.strategy.intro && <p>{study.strategy.intro}</p>}
             <CardGrid items={study.strategy.pillars} className="cs-pillars" />
           </Section>
@@ -109,14 +110,20 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
 
         {/* 5. Solution */}
         {study.solution && (
-          <Section number="04" eyebrow="THE SOLUTION" title={study.solution.intro}>
+          <Section number="04" eyebrow="THE SOLUTION" title={study.solution.title}>
             {study.solution.body?.map(para => <p key={para}>{para}</p>)}
+            {study.solution.image && (
+              <figure className="cs-feature-media">
+                <img src={study.solution.image} alt={study.solution.imageAlt || `${study.title} screenshot`} loading="lazy" />
+                {study.solution.imageCaption && <figcaption>{study.solution.imageCaption}</figcaption>}
+              </figure>
+            )}
           </Section>
         )}
 
         {/* 6. Features and functionality */}
         {study.features && (
-          <Section number="05" eyebrow="FEATURES & FUNCTIONALITY" title="What the experience does">
+          <Section number="05" eyebrow="FEATURES & FUNCTIONALITY" title={study.features.title ?? 'What the experience does'}>
             {study.features.intro && <p>{study.features.intro}</p>}
             <div className="cs-features">
               {study.features.items.map((feature, i) => (
@@ -145,7 +152,8 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
             </div>
             {study.features.audienceCards && (
               <div className="cs-audiences-wrap">
-                <h3 className="cs-subhead">Audience-specific journeys</h3>
+                {study.features.audienceTitle && <h3 className="cs-subhead">{study.features.audienceTitle}</h3>}
+                {study.features.audienceIntro?.map(para => <p key={para}>{para}</p>)}
                 <div className="cs-audiences">
                   {study.features.audienceCards.map(card => (
                     <article key={card.title}>
@@ -165,7 +173,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
 
         {/* 7. UX and design decisions */}
         {study.uxDecisions && (
-          <Section number="06" eyebrow="UX & DESIGN DECISIONS" title="Deliberate choices, explained">
+          <Section number="06" eyebrow={study.uxDecisions.eyebrow ?? 'UX & DESIGN DECISIONS'} title={study.uxDecisions.title ?? 'Deliberate choices, explained'}>
             {study.uxDecisions.intro && <p>{study.uxDecisions.intro}</p>}
             <CardGrid items={study.uxDecisions.items} />
           </Section>
@@ -173,7 +181,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
 
         {/* 8. User journey */}
         {study.journey && (
-          <Section number="07" eyebrow="USER JOURNEY" title="How a visitor moves through it">
+          <Section number="07" eyebrow="USER JOURNEY" title={study.journey.title ?? 'How a visitor moves through it'}>
             {study.journey.intro && <p>{study.journey.intro}</p>}
             <ol className="cs-journey">
               {study.journey.steps.map((step, i) => (
@@ -185,13 +193,14 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
                 </li>
               ))}
             </ol>
+            {study.journey.path && <p className="cs-journey-path">{study.journey.path}</p>}
             {study.journey.note && <p className="cs-note">{study.journey.note}</p>}
           </Section>
         )}
 
         {/* 9. Screenshots and visual demonstrations */}
         {study.gallery && study.gallery.items.length > 0 && (
-          <Section number="08" eyebrow="SCREENSHOTS" title="Screenshots and visual demonstrations">
+          <Section number="08" eyebrow="SCREENSHOTS" title={study.gallery.title ?? 'Screenshots and visual demonstrations'}>
             {study.gallery.intro && <p>{study.gallery.intro}</p>}
             <div className="cs-gallery">
               <MediaGallery title={`${study.title} screenshots`} items={study.gallery.items.map(item => ({ src: item.src, alt: item.alt }))} />
@@ -199,11 +208,13 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
           </Section>
         )}
 
-        {/* 10. Intended impact */}
+        {/* 10. Results and value created */}
         {study.intendedImpact && (
-          <Section number="09" eyebrow="RESULTS" title="Results">
+          <Section number="09" eyebrow={study.intendedImpact.eyebrow ?? 'RESULTS & VALUE CREATED'} title={study.intendedImpact.title ?? 'What the experience enables'}>
+            {study.intendedImpact.intro && <p>{study.intendedImpact.intro}</p>}
             {study.intendedImpact.note && <p className="route-note">{study.intendedImpact.note}</p>}
             <CardGrid items={study.intendedImpact.items} />
+            {study.intendedImpact.summary && <p className="cs-note">{study.intendedImpact.summary}</p>}
           </Section>
         )}
 
@@ -213,7 +224,7 @@ export function CaseStudyArticle({ study }: { study: CaseStudy }) {
             <div>
               <p className="eyebrow">LET’S BUILD SOMETHING USEFUL</p>
               <h2>{closing.headline}</h2>
-              <p>{study.title} shows what careful digital thinking can do for a business. If your idea needs that same clarity, let’s talk.</p>
+              {closingBody.map(para => <p key={para}>{para}</p>)}
             </div>
             <div className="cs-closing-actions">
               <a className="button" href={closing.href ?? '/contact'}>{closing.ctaLabel} <ArrowUpRight size={17} /></a>

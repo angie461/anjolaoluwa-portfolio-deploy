@@ -266,10 +266,12 @@ body{font-size:16px;line-height:1.65}
 .blog-meta{font-size:11px;color:rgba(255,255,255,.5);margin:12px 0 0}
 .blog-grid{margin-bottom:100px}
 .blog-card-cover{width:100%;height:auto;border:1px solid var(--line);margin-bottom:18px}
-.blog-article{max-width:760px;padding-bottom:30px}
-.blog-article h2{font:600 clamp(24px,3.4vw,34px)/1.2 var(--font-head);letter-spacing:-.04em;margin:38px 0 14px}
-.blog-article p{max-width:700px}
-.blog-article ul{color:rgba(255,255,255,.74);font-size:16px;line-height:1.75}
+.blog-article{max-width:none;padding-bottom:30px}
+.blog-article>*{max-width:720px}
+.blog-article h2{font:600 clamp(24px,3.4vw,34px)/1.2 var(--font-head);letter-spacing:-.04em;margin:44px 0 16px}
+.blog-article p{max-width:720px;margin-bottom:22px;line-height:1.8}
+.blog-article ul{color:rgba(255,255,255,.74);font-size:16px;line-height:1.75;margin:0 0 26px;padding-left:22px}
+.blog-article li{margin-bottom:10px}
 .blog-article blockquote{border-left:2px solid var(--orange);margin:30px 0;padding:6px 0 6px 22px;font:500 19px/1.6 var(--font-head);color:rgba(255,255,255,.9)}
 .blog-article blockquote cite{display:block;font-size:13px;color:var(--muted);margin-top:8px;font-style:normal}
 .blog-callout{border:1px solid rgba(254,107,53,.4);background:rgba(254,107,53,.06);padding:20px 22px;margin:30px 0}
